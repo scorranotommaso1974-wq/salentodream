@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-salento-navy: #183B56;
+  --color-salento-blue: #0097B2;
+  --color-salento-lightBlue: #E6F6F9;
+  --color-salento-gold: #F4B23F;
+  --color-salento-sand: #FBF8F2;
+  --color-salento-cardSand: #F5EFE6;
+  --color-salento-terra: #D9654C;
+  --color-salento-dark: #102A43;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  --font-serif: var(--font-playfair), "Playfair Display", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FBF8F2;
+  color: #1e293b;
+}
+
+.polaroid-shadow {
+  box-shadow: 0 14px 32px -6px rgba(24, 59, 86, 0.16), 0 8px 12px -6px rgba(24, 59, 86, 0.08);
+}
