@@ -6,6 +6,8 @@ import { Navbar } from '@/components/Navbar';
 import { HeroSection } from '@/components/HeroSection';
 import { DestinationsSection } from '@/components/DestinationsSection';
 import { OlsHubSection } from '@/components/OlsHubSection';
+import { TrainerAndLabsSection } from '@/components/TrainerAndLabsSection';
+import { HowItWorksSection } from '@/components/HowItWorksSection';
 import { MobilityPortal } from '@/components/MobilityPortal';
 import { ContactSection } from '@/components/ContactSection';
 import { Footer } from '@/components/Footer';
@@ -31,8 +33,10 @@ export default function HomePage() {
       <main className="flex-1">
         <HeroSection lang={lang} />
         <DestinationsSection lang={lang} />
+        <TrainerAndLabsSection lang={lang} />
         <OlsHubSection lang={lang} />
         <MobilityPortal lang={lang} />
+        <HowItWorksSection lang={lang} />
         <ContactSection lang={lang} />
       </main>
       <Footer />
