@@ -8,7 +8,8 @@ import {
   ContactMessage,
   RequestStatus,
 } from '@/types/database';
-import { ArrowLeft, Lock, RefreshCw, Users, Briefcase, Mail } from 'lucide-react';
+import { ArrowLeft, Lock, RefreshCw, Users, Briefcase, Mail, Sparkles } from 'lucide-react';
+import OutreachAgentPanel from '@/components/OutreachAgentPanel';
 
 const STATUS_BADGE: Record<RequestStatus, string> = {
   new: 'bg-amber-100 text-amber-900',
@@ -22,7 +23,7 @@ export default function AdminPage() {
   const [authed, setAuthed] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const [tab, setTab] = useState<'learners' | 'staff' | 'contacts'>('learners');
+  const [tab, setTab] = useState<'learners' | 'staff' | 'contacts' | 'outreach'>('outreach');
 
   const [learners, setLearners] = useState<MobilityRequest[]>([]);
   const [staff, setStaff] = useState<StaffRequest[]>([]);
@@ -160,7 +161,23 @@ export default function AdminPage() {
 
       <main className="max-w-7xl mx-auto px-4 sm:px-8 py-8 space-y-6">
         {/* KPI Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <button
+            type="button"
+            onClick={() => setTab('outreach')}
+            className={`p-5 rounded-2xl border-2 text-left transition cursor-pointer ${
+              tab === 'outreach'
+                ? 'bg-white border-salento-blue shadow-md'
+                : 'bg-white border-slate-200 hover:border-slate-300'
+            }`}
+          >
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold uppercase text-slate-500">Agente Aziende</span>
+              <Sparkles className="w-5 h-5 text-salento-gold" />
+            </div>
+            <p className="text-lg font-extrabold text-salento-navy mt-2">Arrivi &amp; Email</p>
+          </button>
+
           <button
             type="button"
             onClick={() => setTab('learners')}
@@ -209,6 +226,9 @@ export default function AdminPage() {
             <p className="text-3xl font-extrabold text-salento-navy mt-2">{contacts.length}</p>
           </button>
         </div>
+
+        {/* Outreach Agent */}
+        {tab === 'outreach' && <OutreachAgentPanel adminPin={pin} />}
 
         {/* Tables */}
         {tab === 'learners' && (
