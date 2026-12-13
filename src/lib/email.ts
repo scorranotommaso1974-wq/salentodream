@@ -81,13 +81,22 @@ Stiamo organizzando l'arrivo a ${params.city} di un gruppo di studenti spagnoli 
 Vorremmo verificare la Vostra eventuale disponibilità ad ospitare ${studentiLabel} con profilo:
 - ${params.profile}
 
-Il tirocinio è completamente gratuito per l'azienda ospitante: gli studenti dispongono di copertura assicurativa completa (infortuni e responsabilità civile) e del supporto costante del nostro tutor di riferimento.${minorNote}
+Piena regolarità normativa (anche in caso di controlli ispettivi):
+- Il tirocinio si svolge nell'ambito del Programma europeo Erasmus+ 2021–2027 (Regolamento UE 2021/817) come mobilità formativa transnazionale e non costituisce rapporto di lavoro subordinato.
+- Prima dell'inizio viene sottoscritto regolare Learning Agreement / convenzione Erasmus+ tra scuola di invio, azienda ospitante e studente, con copertura assicurativa completa (infortuni e responsabilità civile) e documentazione sempre pronta da esibire in caso di eventuali controlli.${minorNote}
 
-Qualora foste interessati o desideraste maggiori dettagli (orari, programma formativo, CV degli studenti), potete rispondere direttamente a questa email.
+Vantaggi per la Vostra azienda:
+- Zero costi e zero burocrazia: tutta la documentazione e il tutoraggio sono gestiti da Salento Dream.
+- Visibilità gratuita: menzione e promozione della Vostra collaborazione nelle nostre campagne social, sul nostro canale YouTube e nella sezione Partner di salentodream.eu.
+- Attestato ufficiale "Azienda Ospitante Erasmus+" rilasciato a fine percorso.
+
+Qualora foste interessati o desideraste maggiori dettagli (orari, programma formativo, CV degli studenti), potete rispondere direttamente a questa email o contattarmi telefonicamente.
 
 Restiamo a disposizione e porgiamo cordiali saluti,
 
+Prof. Tommaso Scorrano
 Team Salento Dream
+Tel. 328 4520450
 info@salentodream.eu
 https://salentodream.eu`;
 
@@ -128,7 +137,7 @@ export function classifyCompanyReply(replyText: string): {
     return {
       status: 'replied_unavailable',
       classification: 'Non disponibile',
-      suggestedReply: `Gentili,\n\nvi ringraziamo molto per la celere risposta e la disponibilità nel riscontrarci.\nTerremo volentieri il vostro contatto per futuri arrivi Erasmus+ nel Salento.\n\nUn cordiale saluto,\nTeam Salento Dream`,
+      suggestedReply: `Gentili,\n\nvi ringraziamo molto per la celere risposta e la disponibilità nel riscontrarci.\nTerremo volentieri il vostro contatto per futuri arrivi Erasmus+ nel Salento.\n\nUn cordiale saluto,\nProf. Tommaso Scorrano\nTeam Salento Dream\nTel. 328 4520450`,
     };
   }
 
@@ -136,13 +145,13 @@ export function classifyCompanyReply(replyText: string): {
     return {
       status: 'replied_available',
       classification: 'Disponibile ad ospitare',
-      suggestedReply: `Gentili,\n\nvi ringraziamo moltissimo per la disponibilità! In allegato/di seguito vi invieremo il CV dello studente e la bozza del Learning Agreement Erasmus+ con orari e attività previste.\nQuando possiamo sentirci telefonicamente 5 minuti per definire i dettagli?\n\nUn cordiale saluto,\nTeam Salento Dream`,
+      suggestedReply: `Gentili,\n\nvi ringraziamo moltissimo per la disponibilità! In allegato/di seguito vi invieremo il CV dello studente e la bozza del Learning Agreement Erasmus+ con orari e attività previste.\nQuando possiamo sentirci telefonicamente 5 minuti per definire i dettagli?\n\nUn cordiale saluto,\nProf. Tommaso Scorrano\nTeam Salento Dream\nTel. 328 4520450`,
     };
   }
 
   return {
     status: 'needs_info',
     classification: 'Richiede maggiori informazioni',
-    suggestedReply: `Gentili,\n\ngrazie per il riscontro! Ecco i dettagli principali del tirocinio Erasmus+:\n- Nessun costo per l'azienda ospitante\n- Copertura assicurativa completa INAIL/RC inclusa\n- Orario indicativo: 30-35 ore settimanali concordabili con voi\n\nRestiamo a disposizione per inviarvi i profili degli studenti o per una breve chiamata.\n\nCordiali saluti,\nTeam Salento Dream`,
+    suggestedReply: `Gentili,\n\ngrazie per il riscontro! Ecco i dettagli principali del tirocinio Erasmus+:\n- Nessun costo per l'azienda ospitante\n- Copertura assicurativa completa INAIL/RC inclusa\n- Orario indicativo: 30-35 ore settimanali concordabili con voi\n\nRestiamo a disposizione per inviarvi i profili degli studenti o per una breve chiamata.\n\nCordiali saluti,\nProf. Tommaso Scorrano\nTeam Salento Dream\nTel. 328 4520450`,
   };
 }
