@@ -47,7 +47,7 @@ export async function fetchHostCompanies(): Promise<{ data: HostCompany[]; sourc
         .from('host_companies')
         .select('*, sectors(name)')
         .eq('is_active', true);
-      if (!error && data && data.length > 0) {
+      if (!error && data) {
         return { data: data as HostCompany[], source: 'supabase' };
       }
     } catch {
