@@ -12,6 +12,7 @@ export async function POST(req: Request) {
       tutorEmail,
       traineeCount,
       sectorId,
+      sectorName,
       selectedHostId,
       selectedHostName,
       startDate,
@@ -22,14 +23,14 @@ export async function POST(req: Request) {
       notes,
     } = body;
 
-    if (!sendingSchool || !tutorName || !tutorEmail || !selectedHostId || !startDate || !endDate) {
+    if (!sendingSchool || !tutorName || !tutorEmail || (!sectorName && !selectedHostId) || !startDate || !endDate) {
       return NextResponse.json(
         { success: false, error: 'Missing required fields.' },
         { status: 400 }
       );
     }
 
-    const enrichedNotes = `[Selected Cultural Activities: ${
+    const enrichedNotes = `[Target Sector: ${sectorName || 'General VET'}] | [Selected Cultural Activities: ${
       Array.isArray(activities) && activities.length > 0 ? activities.join(', ') : 'Standard Program'
     }] | [Accommodation: ${accomType || 'Standard'}] | Notes: ${notes || 'None'}`;
 
@@ -40,8 +41,8 @@ export async function POST(req: Request) {
       tutor_email: tutorEmail,
       trainee_count: Number(traineeCount) || 1,
       target_sector_id: Number(sectorId) || 1,
-      selected_host_id: Number(selectedHostId),
-      selected_host_name: selectedHostName,
+      selected_host_id: selectedHostId ? Number(selectedHostId) : null,
+      selected_host_name: selectedHostName || (sectorName ? `Matched by sector: ${sectorName}` : undefined),
       start_date: startDate,
       end_date: endDate,
       ols_level: olsLevel || 'A2 (Elementary)',
@@ -52,9 +53,11 @@ export async function POST(req: Request) {
       await sendNotificationEmail({
         to: tutorEmail,
         subject: 'Salento Dream - Placement & Cultural Package Request Received',
-        text: `Dear ${tutorName},\n\nWe have received your mobility request for ${sendingSchool}.\nHost Enterprise: ${selectedHostName || selectedHostId}\nSelected experiences: ${
+        text: `Dear ${tutorName},\n\nWe have received your mobility request for ${sendingSchool}.\nTarget Sector: ${sectorName || 'VET Mobility'}${
+          selectedHostName ? `\nPreferred Host Enterprise: ${selectedHostName}` : ''
+        }\nSelected experiences: ${
           Array.isArray(activities) && activities.length > 0 ? activities.join(', ') : 'Standard'
-        }\n\nOur coordination team in Salento will review the matching and reach out shortly.\n\nWarm regards,\nSalento Dream Team`,
+        }\n\nOur coordination team in Salento will match the best host companies for your students and reach out shortly.\n\nWarm regards,\nSalento Dream Team`,
       });
     }
 

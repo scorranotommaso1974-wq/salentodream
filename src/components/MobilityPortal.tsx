@@ -29,6 +29,7 @@ export function MobilityPortal({ lang }: MobilityPortalProps) {
 
   // Learner selection & form
   const [selectedCompany, setSelectedCompany] = useState<HostCompany | null>(null);
+  const [targetSector, setTargetSector] = useState<string>('');
   const [selectedActivities, setSelectedActivities] = useState<string[]>([]);
   const [learnerForm, setLearnerForm] = useState({
     sendingSchool: '',
@@ -113,10 +114,10 @@ export function MobilityPortal({ lang }: MobilityPortalProps) {
 
   async function handleLearnerSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!selectedCompany) {
+    if (!targetSector && !selectedCompany) {
       setLearnerStatus({
         type: 'error',
-        text: 'Please select a target host company card from the catalog above first.',
+        text: 'Please select a target vocational sector first.',
       });
       return;
     }
@@ -129,9 +130,12 @@ export function MobilityPortal({ lang }: MobilityPortalProps) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...learnerForm,
-          selectedHostId: selectedCompany.id,
-          selectedHostName: `${selectedCompany.name} (${selectedCompany.location})`,
-          sectorId: selectedCompany.sector_id,
+          sectorName: targetSector || selectedCompany?.sectors?.name || 'General VET',
+          selectedHostId: selectedCompany ? selectedCompany.id : null,
+          selectedHostName: selectedCompany
+            ? `${selectedCompany.name} (${selectedCompany.location})`
+            : undefined,
+          sectorId: selectedCompany ? selectedCompany.sector_id : 1,
           activities: selectedActivities,
         }),
       });
@@ -434,22 +438,32 @@ export function MobilityPortal({ lang }: MobilityPortalProps) {
             </div>
 
             <form onSubmit={handleLearnerSubmit} className="space-y-6">
-              <div className="bg-amber-50 border-2 border-dashed border-amber-300 rounded-2xl p-4">
-                <label className="block text-xs font-bold uppercase tracking-wider text-amber-900 mb-1">
-                  Target Host Enterprise Selected
+              <div className="bg-amber-50 border-2 border-dashed border-amber-300 rounded-2xl p-4 space-y-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-amber-900">
+                  Target Vocational Sector *
                 </label>
-                <input
-                  type="text"
-                  readOnly
-                  required
-                  value={
-                    selectedCompany
-                      ? `${selectedCompany.name} (${selectedCompany.location})`
-                      : ''
-                  }
-                  placeholder="👆 Please click on any company card above to assign it"
-                  className="w-full bg-white border border-amber-300 rounded-xl px-4 py-3 text-sm font-bold text-salento-navy outline-none"
-                />
+                <select
+                  required={!selectedCompany}
+                  value={targetSector}
+                  onChange={(e) => setTargetSector(e.target.value)}
+                  className="w-full bg-white border border-amber-300 rounded-xl px-4 py-3 text-sm font-bold text-salento-navy outline-none focus:ring-2 focus:ring-salento-blue"
+                >
+                  <option value="">-- Select target vocational sector --</option>
+                  <option value="IT, Microcomputer Systems & Networks">IT, Microcomputer Systems &amp; Networks</option>
+                  <option value="Administrative Management & Accounting">Administrative Management &amp; Accounting</option>
+                  <option value="Healthcare & Assistance to People in Need of Care">Healthcare &amp; Assistance to People in Need of Care</option>
+                  <option value="Tourism, Hospitality & Gastronomy">Tourism, Hospitality &amp; Gastronomy</option>
+                  <option value="Electromechanical Maintenance & Engineering">Electromechanical Maintenance &amp; Engineering</option>
+                  <option value="Carpentry, Furniture & Crafts">Carpentry, Furniture &amp; Crafts</option>
+                  <option value="Hairdressing, Beauty & Wellness">Hairdressing, Beauty &amp; Wellness</option>
+                  <option value="Agri-Food & Sustainability">Agri-Food &amp; Sustainability</option>
+                  <option value="Other / Mixed VET Group">Other / Mixed VET Group</option>
+                </select>
+                {selectedCompany && (
+                  <p className="text-xs font-semibold text-salento-blue">
+                    Preferred Host Enterprise: {selectedCompany.name} ({selectedCompany.location})
+                  </p>
+                )}
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">

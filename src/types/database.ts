@@ -55,7 +55,7 @@ export interface MobilityRequest {
   tutor_email: string;
   trainee_count: number;
   target_sector_id: number;
-  selected_host_id: number;
+  selected_host_id?: number | null;
   selected_host_name?: string;
   start_date: string;
   end_date: string;
