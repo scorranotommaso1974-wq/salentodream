@@ -7,6 +7,7 @@ import { HeroSection } from '@/components/HeroSection';
 import { DestinationsSection } from '@/components/DestinationsSection';
 import { OlsHubSection } from '@/components/OlsHubSection';
 import { TrainerAndLabsSection } from '@/components/TrainerAndLabsSection';
+import { CoDesignSection } from '@/components/CoDesignSection';
 import { HowItWorksSection } from '@/components/HowItWorksSection';
 import { MobilityPortal } from '@/components/MobilityPortal';
 import { ContactSection } from '@/components/ContactSection';
@@ -34,6 +35,7 @@ export default function HomePage() {
         <HeroSection lang={lang} />
         <DestinationsSection lang={lang} />
         <TrainerAndLabsSection lang={lang} />
+        <CoDesignSection lang={lang} />
         <OlsHubSection lang={lang} />
         <MobilityPortal lang={lang} />
         <HowItWorksSection lang={lang} />

@@ -206,6 +206,42 @@ export const MOCK_STAFF_PROGRAMS: StaffProgram[] = [
       'Shadow local teachers implementing Google Workspace for Education, AI working groups, CLIL, and inclusive peer-tutoring strategies.',
     topics: ['Digital Leadership', 'CLIL & Inclusion', 'Peer Tutoring'],
   },
+  {
+    id: 7,
+    title: 'AI Literacy & Safe Digital Education (EU-OECD Framework 2027)',
+    type: 'course',
+    duration_days: 5,
+    location: 'Casarano & Gallipoli',
+    host_organization: 'Salento Dream Training Academy (Lead Trainer: Prof. T. Scorrano)',
+    target_audience: 'Secondary & VET Teachers, Digital Coordinators, School Staff',
+    description:
+      'Aligned with the EU 2026–2030 Education & Skills Package and the upcoming European AI Literacy Certificate: master prompt engineering, safe and ethical AI use, digital wellbeing, and authentic AI-assisted assessment.',
+    topics: ['EU-OECD AI Literacy', 'Digital Safety & Wellbeing', 'Authentic Assessment'],
+  },
+  {
+    id: 8,
+    title: 'School Leadership, Digital Governance & Teacher Wellbeing',
+    type: 'course',
+    duration_days: 5,
+    location: 'Gallipoli',
+    host_organization: 'Salento Dream Training Academy (Lead Trainer: Prof. T. Scorrano)',
+    target_audience: 'School Principals, Vice-Principals, Early-Career Teachers, Erasmus+ Coordinators',
+    description:
+      'Designed around the EU Teachers Agenda & European Teacher Academies 2.0: practical frameworks for school digital governance, AI working groups, PNRR/Erasmus+ strategic planning, and teacher wellbeing.',
+    topics: ['School Leadership', 'EU Teachers Agenda', 'AI Governance & Wellbeing'],
+  },
+  {
+    id: 9,
+    title: 'European School Alliances & Basic Skills Innovation (2027 Calls)',
+    type: 'course',
+    duration_days: 5,
+    location: 'Casarano & Lecce',
+    host_organization: 'Salento Dream & Accredited Co-Design Partners',
+    target_audience: 'Newcomer Schools, Erasmus+ Project Designers, STEM & Literacy Educators',
+    description:
+      'Prepare your school for the new 2027 Erasmus+ European School Alliances: co-design measurable action plans to strengthen basic skills (STEM, literacy, digital citizenship) and build long-term transnational partnerships.',
+    topics: ['School Alliances 2027', 'Basic Skills & STEM', 'Erasmus+ Co-Design'],
+  },
 ];
 
 export const MOCK_LEARNER_REQUESTS: MobilityRequest[] = [
